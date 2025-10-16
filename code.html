@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UOG Results Portal</title>
+    <style>
+        /* Basic CSS for styling */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        
+        header {
+            background-color: #003366; /* UOG's color theme */
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        main {
+            padding: 20px;
+            max-width: 800px;
+            margin: auto;
+        }
+        
+        form {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        
+        button {
+            background-color: #003366;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        button:hover {
+            background-color: #002244;
+        }
+        
+        #result-card {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            display: none; /* Hidden by default */
+        }
+        
+        #marks-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        
+        #marks-table th, #marks-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        
+        #marks-table th {
+            background-color: #f2f2f2;
+        }
+        
+        .verified {
+            color: green;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-top: 20px;
+        }
+        
+        footer {
+            background-color: #003366;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>University of Gujrat Results Portal</h1>
+        <p>Equipping youth for excellence in economy, social policy, and research.</p>
+    </header>
+    
+    <main>
+        <h2>Check Your Results</h2>
+        <form id="resultForm">
+            <label for="rollNumber">Enter Your Roll Number:</label>
+            <input type="text" id="rollNumber" name="rollNumber" placeholder="e.g., 123456" required>  <!-- Updated placeholder as per your request -->
+            <button type="submit">Get Results</button>
+        </form>
+        
+        <div id="result-card">
+            <h3>Your Result Card</h3>
+            <p><strong>Serial No:</strong> <span id="displaySerialNo">104262</span></p>
+            <p><strong>Registration No:</strong> <span id="displayRegNo">20042760391</span></p>
+            <p><strong>Name of Candidate:</strong> <span id="displayName">Muhammad Sayyam</span></p>
+            <p><strong>Roll No:</strong> <span id="displayRollNumber">787115</span></p>
+            <p><strong>Father’s Name:</strong> <span id="displayFathersName">Laeeq Ahmed</span></p>
+            <p><strong>Institute/Address:</strong> <span id="displayInstitute">Superior Group of Colleges M.B.Din (College Candidate)</span></p>
+            <p><strong>NIC No:</strong> <span id="displayNIC">34402-2042315-1</span></p>
+            <h4>Marks Detail</h4>
+            <table id="marks-table">
+                <thead>
+                    <tr>
+                        <th>Sr No</th>
+                        <th>Subjects (Syllabus 2016)</th>
+                        <th>Obtained Marks</th>
+                        <th>Total Marks</th>
+                        <th>Remarks</th>
+                    </tr>
+                </thead>
+                <tbody id="marks-body">
+                    <!-- Marks will be dynamically inserted here -->
+                </tbody>
+            </table>
+            <p><strong>Total Marks Obtained:</strong> <span id="displayTotalMarks">794 / 1500</span></p>
+            <p><strong>Division:</strong> <span id="displayDivision">2nd Division</span></p>
+            <p class="verified">✓ Verified</p>
+        </div>
+    </main>
+    
+    <footer>
+        <p>&copy; 2025 University of Gujrat.</p>
+    </footer>
+    
+    <script>
+        // JavaScript to handle form submission and display results
+        document.getElementById('resultForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent page reload
+            
+            const rollNumber = document.getElementById('rollNumber').value;
+            
+            // Hardcoded data based on your provided details
+            const resultsData = {
+                '787115': {
+                    serialNo: '104262',
+                    regNo: '20042760391',
+                    name: 'Muhammad Sayyam',
+                    rollNo: '787115',
+                    fathersName: 'Laeeq Ahmed',
+                    institute: 'Superior Group of Colleges M.B.Din (College Candidate)',
+                    nic: '34402-2042315-1',
+                    marks: [
+                        { srNo: '01', subject: 'Islamic Education', obtained: '36', total: '60', remarks: 'PASS' },
+                        { srNo: '02', subject: 'Economics', obtained: '55', total: '100', remarks: 'PASS' },
+                        { srNo: '03', subject: 'Financial Accounting', obtained: '41', total: '100', remarks: 'PASS' },
+                        { srNo: '04', subject: 'Functional English', obtained: '43', total: '100', remarks: 'PASS' },
+                        { srNo: '05', subject: 'Introduction to Business', obtained: '40', total: '100', remarks: 'PASS' },
+                        { srNo: '06', subject: 'Money, Banking & Finance', obtained: '58', total: '100', remarks: 'PASS' },
+                        { srNo: '07', subject: 'Business Statistics and Mathematics', obtained: '49', total: '100', remarks: 'PASS' },
+                        { srNo: '08', subject: 'Computer Applications in Business', obtained: '40', total: '100', remarks: 'PASS' },
+                        { srNo: '09', subject: 'Advanced Financial Accounting', obtained: '47', total: '100', remarks: 'PASS' },
+                        { srNo: '10', subject: 'Auditing', obtained: '41', total: '100', remarks: 'PASS' },
+                        { srNo: '11', subject: 'Business Communication and Report Writing', obtained: '70', total: '100', remarks: 'PASS' },
+                        { srNo: '12', subject: 'Business Law', obtained: '45', total: '100', remarks: 'PASS' },
+                        { srNo: '13', subject: 'Business Taxation', obtained: '61', total: '100', remarks: 'PASS' },
+                        { srNo: '14', subject: 'Cost Accounting', obtained: '67', total: '100', remarks: 'PASS' },
+                        { srNo: '15', subject: 'Economics of Pakistan', obtained: '72', total: '100', remarks: 'PASS' },
+                        { srNo: '16', subject: 'Pakistan Studies', obtained: '29', total: '40', remarks: 'PASS' }
+                    ],
+                    totalMarks: '794 / 1500',
+                    division: '2nd Division'
+                }
+            };
+            
+            if (resultsData[rollNumber]) {
+                const result = resultsData[rollNumber];
+                
+                document.getElementById('displaySerialNo').textContent = result.serialNo;
+                document.getElementById('displayRegNo').textContent = result.regNo;
+                document.getElementById('displayName').textContent = result.name;
+                document.getElementById('displayRollNumber').textContent = result.rollNo;
+                document.getElementById('displayFathersName').textContent = result.fathersName;
+                document.getElementById('displayInstitute').textContent = result.institute;
+                document.getElementById('displayNIC').textContent = result.nic;
+                document.getElementById('displayTotalMarks').textContent = result.totalMarks;
+                document.getElementById('displayDivision').textContent = result.division;
+                
+                const marksBody = document.getElementById('marks-body');
+                marksBody.innerHTML = '';
+                result.marks.forEach(mark => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${mark.srNo}</td>
+                        <td>${mark.subject}</td>
+                        <td>${mark.obtained}</td>
+                        <td>${mark.total}</td>
+                        <td>${mark.remarks}</td>
+                    `;
+                    marksBody.appendChild(row);
+                });
+                
+                document.getElementById('result-card').style.display = 'block';
+            } else {
+                alert('Roll number not found. Please try again.');
+                document.getElementById('result-card').style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
